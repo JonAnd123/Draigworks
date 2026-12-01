@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hero options</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#090c11;--panel:#10151d;--text:#f5f7fa;--soft:#b4bdca;--muted:#8a96a5;--red:#ff4658;--hair:rgba(255,255,255,.09);--hair2:rgba(255,255,255,.16);
+  --sans:"Geist",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;--mono:"Geist Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#05070a;color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.page{max-width:1280px;margin:0 auto;padding:40px 16px 80px}
+.page>h1{font-size:28px;letter-spacing:-.03em;margin:0 0 6px}
+.page>p{color:var(--muted);margin:0 0 40px}
+.opt{margin-bottom:56px}
+.opt-label{display:flex;gap:14px;align-items:baseline;margin-bottom:12px}
+.opt-label b{font-size:20px;letter-spacing:-.02em}
+.opt-label span{color:var(--muted);font-size:15px}
+.frame{position:relative;overflow:hidden;isolation:isolate;background:var(--bg);border:1px solid var(--hair2);padding:64px 56px 56px;min-height:560px}
+.frame::before{content:"";position:absolute;z-index:-1;width:900px;height:760px;right:-340px;top:-360px;background:radial-gradient(closest-side,rgba(255,70,88,.16),rgba(255,123,102,.05) 55%,transparent)}
+.kicker{display:flex;align-items:center;gap:10px;font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.kicker::before{content:"";width:8px;height:8px;background:var(--red)}
+h2{font-weight:600;font-size:clamp(48px,8vw,118px);line-height:.9;letter-spacing:-.06em;margin:26px 0 40px}
+.grad{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.025em;color:var(--red);font-size:1.06em}
+.copy{max-width:34em;font-size:18px;line-height:1.6;color:#e8edf4;margin:0}
+.actions{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font-weight:600;font-size:15px;text-decoration:none;color:var(--text);border:1px solid rgba(255,255,255,.24)}
+.btn.p{background:var(--red);border-color:var(--red);color:#0a0d12}
+.note{margin-top:36px;padding-top:16px;border-top:1px solid var(--hair);font:500 13px/1.5 var(--mono);color:var(--muted)}
+
+/* 1. Quiet: type only, bigger */
+.o1 h2{font-size:clamp(56px,11vw,168px)}
+
+/* 2. Live AI call */
+.o2 .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:end}
+.o2 h2{font-size:clamp(48px,7vw,104px)}
+.call{border:1px solid var(--hair2);background:rgba(255,255,255,.02)}
+.call-top{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--hair);font:500 12px/1 var(--mono);color:var(--soft)}
+.call-top i{width:7px;height:7px;border-radius:50%;background:#83e0b1;box-shadow:0 0 0 4px rgba(131,224,177,.15)}
+.call-top em{margin-left:auto;font-style:normal;color:var(--muted)}
+.lines{padding:18px;display:grid;gap:12px;min-height:300px;align-content:start}
+.ln{max-width:88%;padding:11px 14px;font-size:14.5px;line-height:1.45;border:1px solid var(--hair)}
+.ln small{display:block;font:500 11px/1 var(--mono);color:var(--muted);margin-bottom:6px}
+.ln.ai{justify-self:end;border-color:rgba(255,70,88,.4);background:rgba(255,70,88,.06)}
+.ln.done{justify-self:start;border-style:dashed;color:#83e0b1;font:500 12.5px/1.4 var(--mono)}
+.js .ln{opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.js .ln.on{opacity:1;transform:none}
+
+/* 3. Real work strip */
+.o3{padding-bottom:0}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--hair);border:1px solid var(--hair);margin-top:48px}
+.strip figure{margin:0;background:var(--bg)}
+.strip img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;opacity:.85}
+.strip figcaption{padding:12px 14px 16px;font-size:13.5px;color:var(--soft)}
+.strip figcaption b{display:block;color:var(--text);font-size:14.5px;margin-bottom:2px}
+
+/* 6. Combined */
+.o6{padding-top:56px}
+.o6 h2{font-size:clamp(48px,6.6vw,100px);margin-bottom:32px}
+.o6 .lines{min-height:0}
+.o6 .strip{margin-top:56px}
+
+/* 4. Valley ridges */
+.o4{padding-bottom:220px}
+.ridges{position:absolute;z-index:-1;left:0;right:0;bottom:0;width:100%;height:240px}
+.ridges path{fill:none;stroke:var(--hair2);stroke-width:1}
+.ridges path.r{stroke:var(--red);stroke-width:1.5}
+
+/* 5. Bilingual */
+.o5 h2{margin-bottom:12px}
+.cy{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3.2vw,44px);line-height:1.1;color:var(--muted);margin:0 0 40px;letter-spacing:-.01em}
+.cy span{color:var(--soft)}
+
+@media (max-width:860px){
+  .frame{padding:40px 20px;min-height:0}
+  .o2 .grid{grid-template-columns:1fr}
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .o4{padding-bottom:160px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Hero options</h1>
+  <p>Five alternatives to the large A animation. Same colours, type and copy, so only the hero idea changes.</p>
+
+  <section class="opt">
+    <div class="opt-label"><b>6. Live call + real work</b><span>Options 2 and 3 together: the AI call beside the headline, your products along the bottom.</span></div>
+    <div class="frame o2 o3 o6">
+      <div class="grid">
+        <div>
+          <div class="kicker">AI employees for your calls and emails</div>
+          <h2>Big ideas.<br><span class="grad">Built brilliantly.</span></h2>
+          <p class="copy">Websites, SaaS platforms and apps, plus AI employees that answer your phones and process your emails.</p>
+          <div class="actions"><a class="btn p" href="#">Start a conversation</a><a class="btn" href="#">See our work</a></div>
+        </div>
+        <div class="call" aria-label="Example AI phone call">
+          <div class="call-top"><i></i>AI receptionist<em>On a call, 0:42</em></div>
+          <div class="lines" data-call>
+            <div class="ln"><small>Caller</small>Hi, have you got anything free this week?</div>
+            <div class="ln ai"><small>AI receptionist</small>Yes, Wednesday at 10am or Friday at 3pm. Which suits you?</div>
+            <div class="ln"><small>Caller</small>Friday, please.</div>
+            <div class="ln ai"><small>AI receptionist</small>You're booked in for Friday at 3pm. I've sent you a text to confirm.</div>
+            <div class="ln done">Added to the diary. Summary emailed to the team.</div>
+          </div>
+        </div>
+      </div>
+      <div class="strip">
+        <figure><img src="../images/thumbs/dental.webp" alt=""><figcaption><b>Draig Dental Compliance</b>HIW inspection software</figcaption></figure>
+        <figure><img src="../images/thumbs/detective.webp" alt=""><figcaption><b>Detective game</b>AI witnesses and suspects</figcaption></figure>
+        <figure><img src="../images/thumbs/valley.webp" alt=""><figcaption><b>Valley Life</b>Bilingual town builder</figcaption></figure>
+        <figure><img src="../images/thumbs/smart.webp" alt=""><figcaption><b>Smart home app</b>Devices, routines, alerts</figcaption></figure>
+        <figure><img src="../images/thumbs/ironworks.webp" alt=""><figcaption><b>Ironworks</b>Steampunk factory game</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="opt">
+    <div class="opt-label"><b>1. Type only</b><span>No graphic. The headline is the hero, set even larger. Calmest option.</span></div>
+    <div class="frame o1">
+      <div class="kicker">AI employees for your calls and emails</div>
+      <h2>Big ideas.<br><span class="grad">Built brilliantly.</span></h2>
+      <p class="copy">We turn ambitious ideas into useful digital products: websites, SaaS platforms and apps, plus AI employees that answer your phones and process your emails.</p>
+      <div class="actions"><a class="btn p" href="#">Start a conversation</a><a class="btn" href="#">See what AI can do</a></div>
+      <p class="note">Websites from £450. Based in Wales, working worldwide.</p>
+    </div>
+  </section>
+
+  <section class="opt">
+    <div class="opt-label"><b>2. A live AI call</b><span>An AI receptionist handles a booking beside the headline. Shows the new service working, not just described.</span></div>
+    <div class="frame o2">
+      <div class="grid">
+        <div>
+          <div class="kicker">AI employees for your calls and emails</div>
+          <h2>Big ideas.<br><span class="grad">Built brilliantly.</span></h2>
+          <p class="copy">Websites, SaaS platforms and apps, plus AI employees that answer your phones and process your emails.</p>
+          <div class="actions"><a class="btn p" href="#">Start a conversation</a><a class="btn" href="#">See what AI can do</a></div>
+        </div>
+        <div class="call" aria-label="Example AI phone call">
+          <div class="call-top"><i></i>AI receptionist<em>On a call, 0:42</em></div>
+          <div class="lines" data-call>
+            <div class="ln"><small>Caller</small>Hi, have you got anything free this week?</div>
+            <div class="ln ai"><small>AI receptionist</small>Yes, Wednesday at 10am or Friday at 3pm. Which suits you?</div>
+            <div class="ln"><small>Caller</small>Friday, please.</div>
+            <div class="ln ai"><small>AI receptionist</small>You're booked in for Friday at 3pm. I've sent you a text to confirm.</div>
+            <div class="ln done">Added to the diary. Summary emailed to the team.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="opt">
+    <div class="opt-label"><b>3. Real work under the headline</b><span>Your five products replace the made-up console. Proof first.</span></div>
+    <div class="frame o3">
+      <div class="kicker">AI employees for your calls and emails</div>
+      <h2>Big ideas.<br><span class="grad">Built brilliantly.</span></h2>
+      <div class="actions"><a class="btn p" href="#">Start a conversation</a><a class="btn" href="#">See our work</a></div>
+      <div class="strip">
+        <figure><img src="../images/thumbs/dental.webp" alt=""><figcaption><b>Draig Dental Compliance</b>HIW inspection software</figcaption></figure>
+        <figure><img src="../images/thumbs/detective.webp" alt=""><figcaption><b>Detective game</b>AI witnesses and suspects</figcaption></figure>
+        <figure><img src="../images/thumbs/valley.webp" alt=""><figcaption><b>Valley Life</b>Bilingual town builder</figcaption></figure>
+        <figure><img src="../images/thumbs/smart.webp" alt=""><figcaption><b>Smart home app</b>Devices, routines, alerts</figcaption></figure>
+        <figure><img src="../images/thumbs/ironworks.webp" alt=""><figcaption><b>Ironworks</b>Steampunk factory game</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="opt">
+    <div class="opt-label"><b>4. Valley ridges</b><span>Static hairline hills along the bottom, one ridge in red. Quietly Welsh, no animation.</span></div>
+    <div class="frame o4">
+      <div class="kicker">AI employees for your calls and emails</div>
+      <h2>Big ideas.<br><span class="grad">Built brilliantly.</span></h2>
+      <p class="copy">We turn ambitious ideas into useful digital products: websites, SaaS platforms and apps, plus AI employees that answer your phones and process your emails.</p>
+      <div class="actions"><a class="btn p" href="#">Start a conversation</a><a class="btn" href="#">See what AI can do</a></div>
+      <svg class="ridges" viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 120 C160 70 300 40 440 80 S700 150 860 90 S1080 30 1200 70"/>
+        <path d="M0 150 C120 120 260 90 400 120 S640 190 820 130 S1060 80 1200 110"/>
+        <path class="r" d="M0 180 C140 150 280 120 420 150 S660 215 840 165 S1070 120 1200 145"/>
+        <path d="M0 210 C160 190 300 170 460 190 S700 235 880 200 S1080 175 1200 190"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="opt">
+    <div class="opt-label"><b>5. Bilingual headline</b><span>The Welsh line sits under the English one. Says "Welsh studio" in the words themselves.</span></div>
+    <div class="frame o5">
+      <div class="kicker">AI employees for your calls and emails</div>
+      <h2>Big ideas.<br><span class="grad">Built brilliantly.</span></h2>
+      <p class="cy" lang="cy">Syniadau mawr. <span>Wedi'u hadeiladu'n wych.</span></p>
+      <p class="copy">We turn ambitious ideas into useful digital products: websites, SaaS platforms and apps, plus AI employees that answer your phones and process your emails.</p>
+      <div class="actions"><a class="btn p" href="#">Start a conversation</a><a class="btn" href="#">See what AI can do</a></div>
+    </div>
+  </section>
+</div>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('[data-call]').forEach(function(box){
+    var lines=box.children,i=0;
+    box.classList.add('js');
+    new IntersectionObserver(function(es,o){
+      if(!es[0].isIntersecting) return; o.disconnect();
+      (function next(){ if(i<lines.length){lines[i++].classList.add('on');setTimeout(next,1100);} })();
+    },{threshold:.4}).observe(box);
+  });
+})();
+</script>
+</body>
+</html>

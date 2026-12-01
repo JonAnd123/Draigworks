@@ -1165,6 +1165,40 @@ input:focus,select:focus,textarea:focus{border-color:var(--red)}
   .hero-v2 .hero-copy{font-size:17px}
   .hero-v2 .hero-note{text-align:left}
 }
+
+/* ==========================================================================
+   v4 refinement: valley ridges along the bottom of the hero,
+   everything else quieter. Same colours. Remove this block to return to v3.
+   ========================================================================== */
+/* Hero: hairline valley ridges along the bottom, one in red. Static. */
+.hero.hero-v2.hero-ridges .wrap{padding-bottom:clamp(150px,18vw,250px)}
+.ridges{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:clamp(130px,17vw,240px);pointer-events:none}
+.ridges path{fill:none;stroke:var(--hair-strong);stroke-width:1;vector-effect:non-scaling-stroke}
+.ridges path.r{stroke:var(--red);stroke-width:1.5}
+
+/* One load moment: the headline rises */
+@media (prefers-reduced-motion:no-preference){
+  .hero.hero-v2 h1,.page-hero h1{animation:v4rise .9s var(--ease) both}
+  .hero.hero-v2 h1 .grad{display:inline-block;animation:v4rise .9s var(--ease) .14s both}
+  @keyframes v4rise{from{opacity:0;transform:translateY(.22em)}}
+}
+
+/* Quieter elsewhere: no decorative arrows, no cursor glow */
+.btn .arr,.pill .arr{display:none}
+.svc::after,.pkg::after,.ps::after,.pr::after,.ai-card::after{display:none}
+
+/* Icons: one colour, hairline frame, no tinted tiles */
+.icon[class],.gi[class],.ai-ic[class]{background:none;border:1px solid var(--hair-strong);color:var(--text-soft)}
+.svc:hover .icon[class],.guide-list a:hover .gi[class]{border-color:var(--red);color:var(--red)}
+
+/* Facts strip: the facts are the content, so set them larger */
+.fact .g{display:none}
+.fact{padding-block:30px}
+.fact b{font-size:22px;letter-spacing:-.035em;margin-bottom:4px}
+
+/* Reading measure */
+.intro-copy p,.sec-head p,.page-lead{max-width:62ch}
+.hero-v2 .hero-copy{max-width:34em}
 </style>
 </head>
 <body>

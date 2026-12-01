@@ -24,6 +24,7 @@ Context for Claude Code, carried over from the "Draigworks" project in claude.ai
 - Aim: more modern and slick, without changing the palette.
 - Electronic circuit styling has been dropped; don't reintroduce it.
 - Current look is the "v3 editorial" CSS layer at the end of each page's `<style>`: left-aligned type, accent words (`.grad`) in Instrument Serif italic solid red (no gradient text), square corners, hairline grids, numbered mono section labels. The pre-v3 pages are in `_build/backup-2026-11-28/`.
+- A "v4 refinement" layer follows v3 on both English pages: static hairline valley ridges (`.ridges` SVG) along the bottom of the home hero with one ridge in red (replaced the fake product console; the user rejected a large animated "A" peak), headline rise on load, no decorative button arrows, no cursor glow on cards, single-colour hairline icons, larger facts strip. Pre-v4 pages are in `_build/backup-2026-12-01/`.
 - English/Welsh: the Welsh pages (`cy/index.html`, `cy/work/index.html`) are generated, not hand-edited. Edit the English page and the `CY` / `ATTR` / `META` dictionaries in its script, then run `python _build/build_cy.py` and fix any "no Welsh for" lines it prints. The EN/CY switch links between `/` and `/cy/`, with hreflang tags in each head and in `sitemap.xml`.
 
 ## Work / case studies page

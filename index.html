@@ -1159,6 +1159,40 @@ input:focus,select:focus,textarea:focus{border-color:var(--red)}
   .hero-v2 .hero-copy{font-size:17px}
   .hero-v2 .hero-note{text-align:left}
 }
+
+/* ==========================================================================
+   v4 refinement: valley ridges along the bottom of the hero,
+   everything else quieter. Same colours. Remove this block to return to v3.
+   ========================================================================== */
+/* Hero: hairline valley ridges along the bottom, one in red. Static. */
+.hero.hero-v2.hero-ridges .wrap{padding-bottom:clamp(150px,18vw,250px)}
+.ridges{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:clamp(130px,17vw,240px);pointer-events:none}
+.ridges path{fill:none;stroke:var(--hair-strong);stroke-width:1;vector-effect:non-scaling-stroke}
+.ridges path.r{stroke:var(--red);stroke-width:1.5}
+
+/* One load moment: the headline rises */
+@media (prefers-reduced-motion:no-preference){
+  .hero.hero-v2 h1,.page-hero h1{animation:v4rise .9s var(--ease) both}
+  .hero.hero-v2 h1 .grad{display:inline-block;animation:v4rise .9s var(--ease) .14s both}
+  @keyframes v4rise{from{opacity:0;transform:translateY(.22em)}}
+}
+
+/* Quieter elsewhere: no decorative arrows, no cursor glow */
+.btn .arr,.pill .arr{display:none}
+.svc::after,.pkg::after,.ps::after,.pr::after,.ai-card::after{display:none}
+
+/* Icons: one colour, hairline frame, no tinted tiles */
+.icon[class],.gi[class],.ai-ic[class]{background:none;border:1px solid var(--hair-strong);color:var(--text-soft)}
+.svc:hover .icon[class],.guide-list a:hover .gi[class]{border-color:var(--red);color:var(--red)}
+
+/* Facts strip: the facts are the content, so set them larger */
+.fact .g{display:none}
+.fact{padding-block:30px}
+.fact b{font-size:22px;letter-spacing:-.035em;margin-bottom:4px}
+
+/* Reading measure */
+.intro-copy p,.sec-head p,.page-lead{max-width:62ch}
+.hero-v2 .hero-copy{max-width:34em}
 </style>
 </head>
 <body>
@@ -1211,7 +1245,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--red)}
 </header>
 
 <main id="main">
-  <section class="hero hero-v2" id="top">
+  <section class="hero hero-v2 hero-ridges" id="top">
     <div class="wrap">
       <div class="hero-head">
         <a class="pill pill-plain" href="#ai">AI employees for your calls and emails <span class="arr" aria-hidden="true">→</span></a>
@@ -1223,37 +1257,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--red)}
         </div>
         <p class="hero-note">Websites from £450. Based in Wales, working worldwide.</p>
       </div>
-
-      <div class="console" aria-hidden="true">
-        <div class="pane pane-web">
-          <div class="pane-top">Website</div>
-          <div class="win-bar" style="padding:0 0 10px"><i></i><i></i><i></i><span>yourbusiness.com</span></div>
-          <div class="w-eyebrow"></div>
-          <div class="w-h"></div><div class="w-h2"></div>
-          <div class="w-l" style="width:86%"></div><div class="w-l" style="width:70%"></div>
-          <div class="w-ctas"><i></i><i></i></div>
-          <div class="w-cards"><div></div><div></div><div></div></div>
-        </div>
-        <div class="pane pane-ai">
-          <div class="pane-top"><span class="live-dot"></span>AI employee<em>On a call</em></div>
-          <div class="wave"><i style="--h:30"></i><i style="--h:55"></i><i style="--h:80"></i><i style="--h:45"></i><i style="--h:95"></i><i style="--h:60"></i><i style="--h:35"></i><i style="--h:70"></i><i style="--h:100"></i><i style="--h:50"></i><i style="--h:75"></i><i style="--h:40"></i><i style="--h:90"></i><i style="--h:55"></i><i style="--h:30"></i><i style="--h:65"></i><i style="--h:85"></i><i style="--h:45"></i><i style="--h:70"></i><i style="--h:35"></i><i style="--h:60"></i><i style="--h:90"></i><i style="--h:50"></i><i style="--h:30"></i></div>
-          <div class="feed">
-            <div class="feed-row"><span class="fi t-green"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></span><span><b>Call answered</b><small>Appointment booked for Thursday</small></span></div>
-            <div class="feed-row"><span class="fi t-blue"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span><span><b>Email sorted</b><small>Quote request passed to sales</small></span></div>
-            <div class="feed-row"><span class="fi t-purple"><svg class="ico" aria-hidden="true"><use href="#i-repeat"/></svg></span><span><b>Reminder sent</b><small>Invoice follow-up after seven days</small></span></div>
-            <div class="feed-row you"><span class="fi t-ember"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg></span><span><b>Passed to you</b><small>A complaint that needs a person</small></span></div>
-          </div>
-        </div>
-        <div class="pane pane-app">
-          <div class="pane-top">App</div>
-          <div><div class="s-title">Today</div><div class="s-sub">Connected home</div></div>
-          <div class="ring"><span>72%</span></div>
-          <div class="s-row"><i style="background:var(--tint-blue)"></i><b></b></div>
-          <div class="s-row"><i style="background:var(--tint-green)"></i><b></b></div>
-          <div class="s-row"><i style="background:var(--tint-red)"></i><b></b></div>
-        </div>
-      </div>
     </div>
+      <svg class="ridges" viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M0 120 C160 70 300 40 440 80 S700 150 860 90 S1080 30 1200 70"/>
+        <path d="M0 150 C120 120 260 90 400 120 S640 190 820 130 S1060 80 1200 110"/>
+        <path class="r" d="M0 180 C140 150 280 120 420 150 S660 215 840 165 S1070 120 1200 145"/>
+        <path d="M0 210 C160 190 300 170 460 190 S700 235 880 200 S1080 175 1200 190"/>
+      </svg>
   </section>
 
   <div class="facts">

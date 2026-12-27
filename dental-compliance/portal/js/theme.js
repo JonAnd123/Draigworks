@@ -13,7 +13,7 @@
     if (th === "dark" && !el(LINKS.dark)) th = "light";
     document.documentElement.setAttribute("data-theme", th);
     Object.keys(LINKS).forEach(function (k) { var l = el(LINKS[k]); if (l) l.media = k === th ? "all" : "not all"; });
-    if (any()) { try { localStorage.setItem("cc_theme_pref", th); } catch (e) {} }
+    if (any()) { try { localStorage.setItem("cc_theme_pref2", th); } catch (e) {} }
     return th;
   }
   CC.theme = {
@@ -28,6 +28,6 @@
     set: function (th) { apply(th); return CC.api.setTheme(th); },
     reset: function () { apply(DEF); }
   };
-  var last = null; try { if (any()) last = localStorage.getItem("cc_theme_pref"); } catch (e) {}
+  var last = null; try { if (any()) last = localStorage.getItem("cc_theme_pref2"); } catch (e) {}
   apply(last || DEF);
 })();

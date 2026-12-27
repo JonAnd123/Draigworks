@@ -7,7 +7,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ["index.html", "services.html", "pricing.html", "hiw-guide.html", "contact.html", "portal.html"]
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400;500&display=swap">\n'
-         '<link rel="stylesheet" href="../css/theme-draigworks.css">\n<meta name="robots" content="noindex,follow">')
+         '<link rel="stylesheet" href="../css/theme-draigworks.css?v=202612270900">\n<meta name="robots" content="noindex,follow">')
 out = ROOT / "dw"; out.mkdir(exist_ok=True)
 
 def fix(m):

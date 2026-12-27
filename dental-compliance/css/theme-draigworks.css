@@ -1,84 +1,86 @@
-/* Draigworks theme for the marketing pages (served from /dw/). Loaded after style.css.
-   Tokens from draigworks.uk: #090c11 surfaces, red/coral gradient accent, Space Grotesk + DM Sans, pill buttons. */
+/* Draigworks "Warm" theme for the marketing pages (served from /dw/). Loaded after style.css.
+   Tokens from draigworks.uk: cream #f3ece3, brown #3a2216 text, crimson #a81c30 buttons, Geist + Instrument Serif, square corners. */
 :root {
-  --bg: #090c11; --panel: #10151d; --card: #111720; --card-hi: #151c27; --line: #222a36;
-  --text: #f5f7fa; --soft: #b4bdca; --muted: #9aa6b5;
-  --red: #ff4658; --red-hover: #ff5f6e; --coral: #ff8c70; --on-red: #0a0d12;
+  --bg: #f3ece3; --bg-2: #ebdfd1; --panel: #faf6f1; --card: #f9f4ee; --card-hi: #fbf8f4; --line: #ddd0c2;
+  --text: #3a2216; --soft: #5b4030; --muted: #6a4e3d;
+  --red: #a81c30; --red-hover: #8f1527; --coral: #a81c30; --on-red: #fff8f1;
   --grad: linear-gradient(135deg, #ff5668, #ff8c70 60%, #ffbf88);
-  --navy-900: #f5f7fa; --navy-800: #e8edf4; --navy-700: #b4bdca;
-  --blue-600: #ff4658; --blue-500: #ff5f6e; --sky-400: #ff8c70; --sky-300: #ffbf88; --sky-100: #2a1a20;
-  --white: #10151d; --ink: #f5f7fa;
-  --slate-50: #0d1117; --slate-100: #151c27; --slate-200: #222a36; --slate-400: #8a96a5; --slate-600: #9aa6b5; --slate-800: #e8edf4;
-  --status-green: #83e0b1; --status-green-bg: rgba(88,210,150,.14);
-  --status-amber: #ffbf88; --status-amber-bg: rgba(255,178,100,.15);
-  --status-red: #ff6976; --status-red-bg: rgba(255,70,88,.16);
-  --shadow-sm: 0 8px 24px rgba(0,0,0,.35); --shadow-md: 0 16px 40px rgba(0,0,0,.5); --shadow-lg: 0 24px 60px rgba(0,0,0,.55);
-  --font-base: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --navy-900: #3a2216; --navy-800: #472d1f; --navy-700: #5b4030;
+  --blue-600: #a81c30; --blue-500: #8f1527; --sky-400: #ff7b66; --sky-300: #e8d8c5; --sky-100: #f0e0d6;
+  --white: #faf6f1; --ink: #3a2216;
+  --slate-50: #f3ece3; --slate-100: #ebdfd1; --slate-200: #ddd0c2; --slate-400: #8a6f5e; --slate-600: #6a4e3d; --slate-800: #3a2216;
+  --status-green: #1a6f47; --status-green-bg: rgba(26,111,71,.12);
+  --status-amber: #8a5a12; --status-amber-bg: rgba(190,125,20,.16);
+  --status-red: #a81c30; --status-red-bg: rgba(168,28,48,.1);
+  --shadow-sm: 0 1px 0 rgba(58,34,22,.04); --shadow-md: 0 18px 44px rgba(58,34,22,.13); --shadow-lg: 0 24px 60px rgba(58,34,22,.2);
+  --font-base: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
 }
-html { color-scheme: dark; }
+html { color-scheme: light; }
 body { background: var(--bg); color: var(--text); font-family: var(--font-base); }
 h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.03em; color: var(--text); }
 h1 { letter-spacing: -0.04em; }
+h1 em, h2 em, .cy { font-family: var(--font-serif); font-style: italic; font-weight: 400; color: var(--red); }
 p, .lede { color: var(--soft); }
-a { color: var(--coral); }
+a { color: var(--red); }
 .small { color: var(--muted); }
 
 /* header */
-.site-header { background: rgba(9,12,17,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
-.brand { color: var(--text); font-family: var(--font-display); }
-.brand span { color: var(--text); }
-.brand img { background: #fff; border-radius: 8px; padding: 2px; }
-.nav-links a { color: #aab4c2; }
+.site-header { background: rgba(243,236,227,.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.brand, .brand span { color: var(--text); font-family: var(--font-display); }
+.brand img { background: none; border-radius: 0; padding: 0; }
+.nav-links a { color: var(--soft); }
 .nav-links a:hover, .nav-links a.active { color: var(--text); }
 .nav-links a.active { box-shadow: inset 0 -2px 0 var(--red); }
 .nav-toggle span { background: var(--text); }
-.lang-toggle { background: var(--panel); border: 1px solid var(--line); }
-.lang-toggle button { color: var(--muted); }
-.lang-toggle button.active { background: var(--text); color: var(--on-red); }
+.lang-toggle { background: var(--panel); border: 1px solid rgba(58,34,22,.42); border-radius: 3px; }
+.lang-toggle button { color: var(--muted); border-radius: 2px; }
+.lang-toggle button.active { background: var(--text); color: var(--bg); }
 @media (max-width: 1140px) { .nav-links { background: var(--bg); } }
 
 /* buttons */
-.btn { border-radius: 999px; font-weight: 600; }
+.btn { border-radius: 0; font-weight: 600; }
 .btn-primary { background: var(--red); color: var(--on-red); box-shadow: 0 10px 30px rgba(255,70,88,.22); }
-.btn-primary:hover { background: var(--red-hover); box-shadow: 0 14px 34px rgba(255,70,88,.32); }
-.btn-secondary { background: transparent; color: var(--text); border-color: #3a4350; }
-.btn-secondary:hover { border-color: #566173; color: var(--text); background: rgba(255,255,255,.04); }
-.btn-ghost { color: var(--text); border-color: #3a4350; }
-.btn-ghost:hover { background: rgba(255,255,255,.06); }
+.btn-primary:hover { background: var(--red-hover); }
+.btn-secondary, .btn-ghost { background: transparent; color: var(--text); border-color: rgba(58,34,22,.3); }
+.btn-secondary:hover, .btn-ghost:hover { border-color: rgba(58,34,22,.55); color: var(--text); background: rgba(58,34,22,.04); }
 
 /* hero */
-.hero { background: radial-gradient(1000px 520px at 85% -10%, rgba(255,70,88,.18), transparent 62%), radial-gradient(700px 400px at 0% 40%, rgba(255,140,112,.07), transparent 60%), var(--bg); }
+.hero { background: var(--bg); }
 .hero h1 { font-weight: 600; }
-.eyebrow { background: rgba(255,70,88,.12); color: var(--coral); border: 1px solid rgba(255,70,88,.28); }
+.eyebrow { background: transparent; color: var(--soft); border: 0; font-family: "Geist Mono", ui-monospace, monospace; text-transform: uppercase; letter-spacing: .1em; font-size: .72rem; padding-left: 0; }
 .hero-stat strong { color: var(--text); font-family: var(--font-display); }
 .hero-stat span { color: var(--muted); }
-.hero-visual, .feature-visual { background: linear-gradient(160deg, #10151d, #151c27); border: 1px solid var(--line); box-shadow: var(--shadow-lg); color: var(--text); }
-.hero-visual .panel, .feature-visual .panel { background: rgba(255,255,255,.04); border-color: var(--line); }
-.feature-visual .bar > span { background: var(--grad); }
-.feature-visual .bar { background: rgba(255,255,255,.08); }
+.hero-visual, .feature-visual { background: var(--bg-2); border: 1px solid var(--line); box-shadow: var(--shadow-md); color: var(--text); }
+.hero-visual .panel, .feature-visual .panel { background: var(--card); border-color: var(--line); }
+.feature-visual .bar > span { background: var(--red); }
+.feature-visual .bar { background: rgba(58,34,22,.1); }
 
 /* sections / cards */
-.band { background: #0c1016; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.band-navy { background: radial-gradient(800px 400px at 90% 0%, rgba(255,70,88,.2), transparent 60%), #0c1016; color: var(--text); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.band-navy h2, .band-navy h3, .band-navy .stat-strip strong { color: var(--text); }
-.band-navy p, .band-navy .stat-strip span { color: var(--soft); }
+.band { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.band-navy { background: #3a2216; color: #f3ece3; }
+.band-navy h2, .band-navy h3, .band-navy .stat-strip strong { color: #f3ece3; }
+.band-navy p, .band-navy .stat-strip span { color: #e0d2c3; }
+.band-navy .btn-secondary, .band-navy .btn-ghost { color: #f3ece3; border-color: rgba(243,236,227,.5); }
+.band-navy .btn-primary { background: #f3ece3; color: #3a2216; box-shadow: none; }
+.band-navy a { color: #ffbf88; }
 .card, .price-card, .step, .portal-card, .path-option, .note-box, .form-card, .panel { background: var(--card); border: 1px solid var(--line); box-shadow: none; }
-.card, .price-card { border-radius: 20px; }
-.card:hover { border-color: #3a4350; background: var(--card-hi); box-shadow: var(--shadow-md); }
-.card .icon { background: rgba(255,70,88,.12); color: var(--red); }
-.card-link, .card-list li::before { color: var(--coral); }
+.card, .price-card { border-radius: 4px; }
+.card:hover { border-color: rgba(58,34,22,.4); background: var(--card-hi); box-shadow: var(--shadow-md); }
+.card .icon { background: rgba(168,28,48,.1); color: var(--red); }
+.card-link, .card-list li::before { color: var(--red); }
 .card-list li { color: var(--soft); }
-.tag { background: rgba(255,70,88,.12); color: var(--coral); border: 1px solid rgba(255,70,88,.25); }
-.tag.amber { background: var(--status-amber-bg); color: var(--status-amber); border-color: rgba(255,178,100,.3); }
-.tag.navy { background: rgba(255,255,255,.08); color: var(--text); border-color: var(--line); }
+.tag { background: rgba(168,28,48,.08); color: var(--red); border: 1px solid rgba(168,28,48,.22); }
+.tag.amber { background: var(--status-amber-bg); color: var(--status-amber); border-color: rgba(190,125,20,.35); }
+.tag.navy { background: rgba(58,34,22,.08); color: var(--text); border-color: var(--line); }
 .step { border-left-color: var(--red); }
-.step .num { color: var(--coral); font-family: var(--font-display); }
-.price-card.featured { border-color: var(--red); background: linear-gradient(180deg, rgba(255,70,88,.08), var(--card)); box-shadow: 0 10px 40px rgba(255,70,88,.12); }
+.step .num { color: var(--red); font-family: var(--font-display); }
+.price-card.featured { border-color: var(--red); background: var(--card-hi); box-shadow: 0 10px 40px rgba(168,28,48,.1); }
 .price-card .badge, .badge { background: var(--red); color: var(--on-red); }
 .price-amount { color: var(--text); font-family: var(--font-display); }
-table th { background: #0c1016; color: var(--muted); } table td { border-color: var(--line); color: var(--soft); }
-.service-nav a { border-color: #3a4350; color: var(--soft); }
+table th { background: var(--bg-2); color: var(--muted); } table td { border-color: var(--line); color: var(--soft); }
+.service-nav a { border-color: rgba(58,34,22,.3); color: var(--soft); }
 .service-nav a:hover { border-color: var(--red); color: var(--text); }
 .feature-row { border-bottom-color: var(--line); }
 .divider { background: var(--line); }
@@ -86,36 +88,39 @@ table th { background: #0c1016; color: var(--muted); } table td { border-color: 
 .stat-strip strong { color: var(--text); font-family: var(--font-display); }
 
 /* forms */
-input, select, textarea { background: #0b1016; color: var(--text); border: 1px solid #4a5565; border-radius: 12px; }
-input::placeholder, textarea::placeholder { color: #7d8a9b; }
-input:focus, select:focus, textarea:focus { outline: 0; border-color: #ff6473; box-shadow: 0 0 0 3px rgba(255,70,88,.2); }
+input, select, textarea { background: var(--card-hi); color: var(--text); border: 1px solid rgba(58,34,22,.42); border-radius: 3px; }
+input::placeholder, textarea::placeholder { color: #755a49; }
+input:focus, select:focus, textarea:focus { outline: 0; border-color: var(--red); box-shadow: 0 0 0 3px rgba(168,28,48,.16); }
 label { color: var(--text); }
-.path-option.selected { border-color: var(--red); background: rgba(255,70,88,.08); }
+.path-option.selected { border-color: var(--red); background: rgba(168,28,48,.05); }
 .path-option strong { color: var(--text); }
 .form-sent, .form-success { background: var(--status-green-bg); color: var(--status-green); }
 
 /* portal page */
-.portal-side { background: radial-gradient(700px 420px at 80% -10%, rgba(255,70,88,.25), transparent 60%), #0c1016; border-right: 1px solid var(--line); }
+.portal-side { background: var(--bg-2); border-right: 1px solid var(--line); }
 .portal-main { background: var(--bg); }
-.role-pill { background: rgba(255,255,255,.07); color: var(--text); border: 1px solid var(--line); }
+.role-pill { background: rgba(58,34,22,.07); color: var(--text); border: 1px solid var(--line); }
 
 /* footer */
-.site-footer { background: #06080c; color: var(--muted); border-top: 1px solid var(--line); }
-.site-footer h4, .site-footer .brand { color: var(--text); }
-.site-footer a { color: var(--muted); } .site-footer a:hover { color: var(--text); }
-.footer-bottom { border-top-color: var(--line); color: var(--muted); }
+.site-footer { background: #3a2216; color: #e0d2c3; border-top: 0; }
+.site-footer h4, .site-footer .brand { color: #f3ece3; }
+.site-footer a { color: #e0d2c3; } .site-footer a:hover { color: #fff; }
+.footer-bottom { border-top-color: rgba(243,236,227,.2); color: #cdbba9; }
+.site-footer .brand img.dw-logo { content: url("../img/draigworks-white.png"); }
 
 /* screenshots */
-.shot { background: #0b1016; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.5); }
-.shot::before { background: radial-gradient(circle at 14px 11px, #ff5f57 4px, transparent 5px), radial-gradient(circle at 30px 11px, #febc2e 4px, transparent 5px), radial-gradient(circle at 46px 11px, #28c840 4px, transparent 5px), #151c27; border-bottom-color: var(--line); }
-.feature-visual.shot-visual, .hero-visual.shot-visual { background: radial-gradient(500px 300px at 80% 0%, rgba(255,70,88,.2), transparent 65%), #0c1016; }
+.shot { background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
+.shot::before { background: radial-gradient(circle at 14px 11px, #ff5f57 4px, transparent 5px), radial-gradient(circle at 30px 11px, #febc2e 4px, transparent 5px), radial-gradient(circle at 46px 11px, #28c840 4px, transparent 5px), var(--bg-2); border-bottom-color: var(--line); }
+.feature-visual.shot-visual, .hero-visual.shot-visual { background: var(--bg-2); }
 .feature-card:hover { border-color: var(--red); }
-.feature-card .card-link { color: var(--coral); }
+.feature-card .card-link { color: var(--red); }
 
-/* Draigworks wordmark as the site logo */
+/* Draigworks wordmark as the site logo (dark on cream) */
 .site-header .brand { gap: 12px; }
 .site-header .brand > span { font-size: 1rem; }
 .nav-links { gap: 20px; }
 @media (min-width: 1141px) { .nav-links a { font-size: .9rem; } }
 .brand img.dw-logo { width: auto; height: 28px; background: none; border-radius: 0; padding: 0; }
+.site-header .brand img.dw-logo, .portal-side .brand img.dw-logo { content: url("../img/draigworks-dark.png"); }
 .site-footer .brand img.dw-logo { height: 24px; }
+.site-footer .cy, .band-navy .cy, .band-navy em { color: #ffbf88; }

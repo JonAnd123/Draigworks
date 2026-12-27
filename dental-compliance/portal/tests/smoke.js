@@ -202,7 +202,7 @@ const ROLES = [["u_admin", "platform_admin"], ["u_ga", "group_admin"], ["u_pr1",
   view(app).querySelector('[data-act="recordleave"]').click(); await sleep(60);
   let lm = modal(app); const ns = (await hrApi().staff.list({ practice_id: "p1" })).filter(x => x.full_name === "Test Newstarter")[0];
   lm.querySelector("[name=staff_id]").value = ns.id; lm.querySelector("[name=leave_type]").value = "sick";
-  const monday = (() => { let d = new Date(); d.setDate(d.getDate() + 90); while (d.getDay() !== 1) d.setDate(d.getDate() + 1); return d.toISOString().slice(0, 10); })();
+  const monday = (() => { let d = new Date(); d.setDate(d.getDate() + 90); while (d.getDay() !== 2) d.setDate(d.getDate() + 1); return d.toISOString().slice(0, 10); })();
   lm.querySelector("[name=start_date]").value = monday; lm.querySelector("[name=end_date]").value = monday;
   submit(app); await sleep(300);
   ok("hr: record sick leave", (await hrApi().leave.list({ staff_id: ns.id })).some(l => l.leave_type === "sick" && l.status === "approved" && l.days === 1));

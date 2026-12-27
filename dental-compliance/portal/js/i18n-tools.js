@@ -124,3 +124,5 @@
   var add = { "Sort by": "Trefnu yn ôl", "Name (A to Z)": "Enw (A i Z)", "Policy ID": "ID y polisi" };
   Object.keys(add).forEach(function (k) { if (!(k in cy)) cy[k] = add[k]; });
 })();
+
+(function(){ var cy = window.CC_CY || (window.CC_CY = {}); cy["Warm (default)"] = "Cynnes (rhagosodiad)"; cy["Dark"] = cy["Dark"] || "Tywyll"; })();

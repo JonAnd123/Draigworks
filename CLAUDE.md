@@ -18,13 +18,15 @@ Context for Claude Code, carried over from the "Draigworks" project in claude.ai
 - Static site: `index.html` (home), `work/index.html` (case studies), `images/`, `images/thumbs/`, `sitemap.xml`, `robots.txt`.
 
 ## Design direction
-- Keep the existing colour scheme (dark theme, red accent). Key CSS variables in `index.html`:
-  `--bg #090c11`, `--panel #10151d`, `--card #111720`, `--text #f5f7fa`, `--red #ff4658`, `--red-hover #ff5f6e`.
+- Colour scheme (chosen December 2026, replaced the dark theme): nutmeg white page, nutmeg brown text, deep red accent. Key CSS variables, set in the "v5 nutmeg" `:root` block at the end of each page's `<style>` (it overrides the older dark `:root` blocks above it):
+  `--bg #f3ece3`, `--bg-2 #ebdfd1`, `--tone #e8d8c5`, `--panel #faf6f1`, `--text #3a2216`, `--red #a81c30`, `--red-hover #8f1527`, `--spice #8a5532`.
+- Solid colour only: no gradients, glows or fading red (Jon dislikes them). The logo "A" is one solid red on the pages.
+- The home hero has solid layered hills (`.ridges`), front hill red; the "Have an idea?" banner is solid red. The dark version is in `_build/backup-2026-12-27/`.
 - Fonts via `--font-display`, `--font-sans`, `--font-mono`.
-- Aim: more modern and slick, without changing the palette.
+- Aim: more modern and slick, within this palette.
 - Electronic circuit styling has been dropped; don't reintroduce it.
 - Current look is the "v3 editorial" CSS layer at the end of each page's `<style>`: left-aligned type, accent words (`.grad`) in Instrument Serif italic solid red (no gradient text), square corners, hairline grids, numbered mono section labels. The pre-v3 pages are in `_build/backup-2026-11-28/`.
-- A "v4 refinement" layer follows v3 on both English pages: static hairline valley ridges (`.ridges` SVG) along the bottom of the home hero with one ridge in red (replaced the fake product console; the user rejected a large animated "A" peak), headline rise on load, no decorative button arrows, no cursor glow on cards, single-colour hairline icons, larger facts strip. Pre-v4 pages are in `_build/backup-2026-12-01/`.
+- A "v4 refinement" layer follows v3 on both English pages: static valley ridges (`.ridges` SVG) along the bottom of the home hero (replaced the fake product console; the user rejected a large animated "A" peak), headline rise on load, no decorative button arrows, no cursor glow on cards, single-colour hairline icons, larger facts strip. Pre-v4 pages are in `_build/backup-2026-12-01/`.
 - English/Welsh: the Welsh pages (`cy/index.html`, `cy/work/index.html`) are generated, not hand-edited. Edit the English page and the `CY` / `ATTR` / `META` dictionaries in its script, then run `python _build/build_cy.py` and fix any "no Welsh for" lines it prints. The EN/CY switch links between `/` and `/cy/`, with hreflang tags in each head and in `sitemap.xml`.
 
 ## Work / case studies page

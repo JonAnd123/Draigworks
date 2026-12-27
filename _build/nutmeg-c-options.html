@@ -1,0 +1,11 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Option C without fades</title>
+<style>*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;font:15px/1.4 Geist,system-ui,sans-serif;background:#fff;color:#11151b}
+nav{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;padding:10px 14px;border-bottom:1px solid #ccc}
+button{font:inherit;font-weight:600;min-height:40px;padding:0 14px;border:1px solid #888;background:#fff;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#11151b;border-color:#11151b;color:#fff}button:focus-visible{outline:2px solid #c41d36;outline-offset:2px}
+p{margin:0 0 0 6px;color:#50555c}iframe{flex:1;width:100%;border:0}</style></head><body>
+<nav aria-label="Options"><button data-s="nutmeg/c1.html" data-t="No red backgrounds at all. Red only in type, buttons and outlines.">C1. Clean</button><button data-s="nutmeg/c2.html" data-t="Solid layered hills in nutmeg browns, with a dark brown banner.">C2. Nutmeg hills</button><button data-s="nutmeg/c3.html" data-t="The front hill and the banner are solid deep red.">C3. Solid red</button><button data-s="nutmeg/c.html" data-t="The version you liked, with the fading red.">C as before</button><p></p></nav>
+<iframe title="Home page preview"></iframe>
+<script>var b=[].slice.call(document.querySelectorAll('button')),f=document.querySelector('iframe'),y=0;
+function go(x){try{y=f.contentWindow.scrollY}catch(e){}b.forEach(function(i){i.setAttribute('aria-pressed',i===x)});document.querySelector('p').textContent=x.dataset.t;f.src=x.dataset.s}
+f.onload=function(){try{f.contentWindow.scrollTo({top:y,behavior:'instant'})}catch(e){}};b.forEach(function(i){i.onclick=function(){go(i)}});go(b[0]);</script></body></html>

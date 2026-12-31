@@ -184,6 +184,7 @@
       return CC.alerts.compute().then(function () {
         var n = CC.alerts.count(), red = CC.alerts.list.some(function (a) { return a.sev === "red"; });
         b.hidden = !n; b.textContent = n > 99 ? "99+" : n; b.className = "bell-n" + (red ? " red" : "");
+        var nb = document.getElementById("nav-alerts-n"); if (nb) { nb.hidden = !n; nb.textContent = n > 99 ? "99+" : n; nb.className = "nav-badge" + (red ? " red" : ""); }
         link.setAttribute("aria-label", t("Alerts") + (n ? " (" + n + ")" : ""));
       }, function () {});
     }

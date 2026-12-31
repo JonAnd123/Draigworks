@@ -23,8 +23,8 @@
     training:   { label: "Team training",       ico: "🎓", scoped: true,  roles: ["principal", "practice_manager"] },
     hr:         { label: "HR",                  ico: "👥", scoped: true,  roles: ["principal", "practice_manager", "platform_admin", "group_admin"] },
     hrgroup:    { label: "Group HR",            ico: "👥", roles: ["group_admin"] },
-    myhr:       { label: "My HR",               ico: "🪪", roles: ["principal", "practice_manager", "staff"] },
-    my:         { label: "My records & training", ico: "👤", roles: ["principal", "practice_manager", "staff"] },
+    myhr:       { label: "My leave & records",               ico: "🪪", roles: ["principal", "practice_manager", "staff"] },
+    my:         { label: "My training", ico: "👤", roles: ["principal", "practice_manager", "staff"] },
     bookings:   { label: "Bookings",            ico: "📅", roles: ["principal", "practice_manager", "group_admin", "platform_admin"] },
     team:       { label: "Team",                ico: "👥", scoped: true,  roles: ["principal", "practice_manager"] },
     inspectors: { label: "Inspector access",    ico: "🔍", scoped: true,  roles: ["principal"] },
@@ -32,19 +32,27 @@
     users:      { label: "Users & invites",     ico: "🔑", roles: ["platform_admin"] },
     orgs:       { label: "Groups & practices",  ico: "🏢", roles: ["platform_admin"] },
     enquiries:  { label: "Enquiries",           ico: "✉",  roles: ["platform_admin"] },
-    audit:      { label: "Audit log",           ico: "📜", roles: ["principal", "practice_manager", "group_admin", "platform_admin"] },
+    audit:      { label: "Activity log",           ico: "📜", roles: ["principal", "practice_manager", "group_admin", "platform_admin"] },
     settings:   { label: "Settings",            ico: "⚙",  roles: ["principal", "practice_manager", "staff", "group_admin", "inspector", "platform_admin"] }
   };
-  var NAV = {
-    principal:        ["dashboard", "check", "audits", "evidence", "tasks", "logs", "maintenance", "policies", "training", "staffcompliance", "my", "hr", "myhr", "alerts", "bookings", "team", "inspectors", "audit", "settings"],
-    practice_manager: ["dashboard", "check", "audits", "evidence", "tasks", "logs", "maintenance", "policies", "training", "staffcompliance", "my", "hr", "myhr", "alerts", "bookings", "team", "audit", "settings"],
-    staff:            ["dashboard", "tasks", "logs", "policies", "my", "myhr", "alerts", "settings"],
-    group_admin:      ["group", "grouptrain", "hrgroup", "staffcompliance", "tasks", "maintenance", "policies", "alerts", "practices", "bookings", "audit", "settings"],
-    inspector:        ["inspect", "settings"],
-    platform_admin:   ["users", "orgs", "enquiries", "bookings", "dashboard", "evidence", "check", "audits", "tasks", "logs", "maintenance", "policies", "staffcompliance", "hr", "audit", "settings"]
+  /* Menu: pinned items, then headed groups. A group with a single item is shown as a plain link. */
+  var NAVG = {
+    principal:        { pin: ["dashboard", "alerts"], groups: [["compliance", ["check", "audits", "evidence", "policies"]], ["work", ["tasks", "logs", "maintenance"]], ["people", ["training", "staffcompliance", "hr", "team", "inspectors"]], ["me", ["my", "myhr"]], ["admin", ["audit", "settings"]]] },
+    practice_manager: { pin: ["dashboard", "alerts"], groups: [["compliance", ["check", "audits", "evidence", "policies"]], ["work", ["tasks", "logs", "maintenance"]], ["people", ["training", "staffcompliance", "hr", "team"]], ["me", ["my", "myhr"]], ["admin", ["audit", "settings"]]] },
+    staff:            { pin: ["dashboard", "alerts"], groups: [["work", ["tasks", "logs", "policies"]], ["me", ["my", "myhr"]], ["admin", ["settings"]]] },
+    group_admin:      { pin: ["group", "practices", "alerts"], groups: [["compliance", ["policies", "maintenance"]], ["work", ["tasks"]], ["people", ["grouptrain", "hrgroup", "staffcompliance"]], ["admin", ["audit", "settings"]]] },
+    inspector:        { pin: ["inspect"], groups: [["admin", ["settings"]]] },
+    platform_admin:   { pin: [], groups: [["platform", ["users", "orgs", "enquiries"]], ["compliance", ["dashboard", "check", "audits", "evidence", "policies"]], ["work", ["tasks", "logs", "maintenance"]], ["people", ["staffcompliance", "hr"]], ["admin", ["audit", "settings"]]] }
   };
+  var GROUP_LABEL = { compliance: "Compliance", work: "Daily work", people: "People", me: "Me", admin: "Admin", platform: "Platform" };
   var OFF_ROUTES = CC.features && CC.features.pmAndVisits ? [] : ["bookings"];
-  Object.keys(NAV).forEach(function (r) { NAV[r] = NAV[r].filter(function (id) { return OFF_ROUTES.indexOf(id) < 0; }); });
+  var NAV = {};
+  Object.keys(NAVG).forEach(function (r) {
+    var g = NAVG[r];
+    g.pin = g.pin.filter(function (id) { return OFF_ROUTES.indexOf(id) < 0; });
+    g.groups = g.groups.map(function (x) { return [x[0], x[1].filter(function (id) { return OFF_ROUTES.indexOf(id) < 0; })]; }).filter(function (x) { return x[1].length; });
+    NAV[r] = g.pin.concat.apply([], g.groups.map(function (x) { return x[1]; }));
+  });
   var MULTI = ["platform_admin", "group_admin", "inspector"];
 
   CC.role = function () { return S.profile ? S.profile.role : null; };
@@ -218,13 +226,46 @@
     settings: P('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>')
   };
 
+  var GICONS = {
+    compliance: P('<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>'),
+    work: P('<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 3h6v3H9zM8 11h8M8 15h5"/>'),
+    people: P('<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.9.2 5 2.4 5 5.8"/>'),
+    me: P('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'),
+    admin: ICONS.settings,
+    platform: ICONS.orgs
+  };
+  function navLink(id) {
+    var r = ROUTES[id];
+    return '<a href="#/' + id + '" data-route="' + id + '"><span class="ico">' + (ICONS[id] || r.ico) + "</span><span>" + CC.esc(CC.t(r.label)) + "</span>" + (id === "alerts" ? '<span class="nav-badge" id="nav-alerts-n" hidden></span>' : "") + "</a>";
+  }
+  function navState() { try { return JSON.parse(localStorage.getItem("cc_nav_closed") || "{}"); } catch (e) { return {}; } }
+  function navSave(st) { try { localStorage.setItem("cc_nav_closed", JSON.stringify(st)); } catch (e) {} }
+  function buildNav(role) {
+    var g = NAVG[role], closed = navState(), html = g.pin.map(navLink).join("");
+    g.groups.forEach(function (x) {
+      if (x[1].length < 2) { html += x[1].map(navLink).join(""); return; }
+      var open = !closed[x[0]];
+      html += '<div class="nav-group' + (open ? " open" : "") + '" data-group="' + x[0] + '"><button type="button" class="nav-group-h" aria-expanded="' + open + '"><span class="ico">' + GICONS[x[0]] + "</span><span>" + CC.esc(CC.t(GROUP_LABEL[x[0]])) + '</span><span class="nav-chev" aria-hidden="true">›</span></button><div class="nav-group-items">' + x[1].map(navLink).join("") + "</div></div>";
+    });
+    var nav = $("side-nav"); nav.innerHTML = html;
+    nav.querySelectorAll(".nav-group-h").forEach(function (b) {
+      b.onclick = function () {
+        var grp = b.parentNode, o = !grp.classList.contains("open"), st = navState();
+        grp.classList.toggle("open", o); b.setAttribute("aria-expanded", o);
+        if (o) delete st[grp.getAttribute("data-group")]; else st[grp.getAttribute("data-group")] = 1;
+        navSave(st);
+      };
+    });
+  }
+  function openActiveGroup() {
+    var a = document.querySelector("#side-nav a.active"), grp = a && a.closest(".nav-group");
+    if (grp && !grp.classList.contains("open")) { grp.classList.add("open"); grp.querySelector(".nav-group-h").setAttribute("aria-expanded", "true"); }
+  }
+
   function buildShell() {
     $("boot").hidden = true; $("auth").hidden = true; $("app").hidden = false;
-    var p = S.profile, nav = NAV[p.role];
-    $("side-nav").innerHTML = nav.map(function (id) {
-      var r = ROUTES[id];
-      return '<a href="#/' + id + '" data-route="' + id + '"><span class="ico">' + (ICONS[id] || r.ico) + "</span><span>" + CC.esc(CC.t(r.label)) + "</span></a>";
-    }).join("");
+    var p = S.profile;
+    buildNav(p.role);
     var initials = (p.full_name || p.email || "?").split(/\s+/).map(function (w) { return w[0]; }).slice(0, 2).join("").toUpperCase();
     $("avatar").textContent = initials;
     $("who").innerHTML = CC.esc(p.full_name || p.email) + "<small>" + CC.esc(CC.roleLabel(p.role)) + "</small>";
@@ -251,6 +292,7 @@
     S.route = route;
     document.body.classList.remove("nav-open");
     document.querySelectorAll("#side-nav a").forEach(function (a) { a.classList.toggle("active", a.getAttribute("data-route") === route || (route === "dashboard" && a.getAttribute("data-route") === "group" && role === "group_admin") || (route === "hr" && a.getAttribute("data-route") === "hrgroup" && role === "group_admin")); });
+    openActiveGroup();
     $("page-title").textContent = CC.t(ROUTES[route].label);
     document.title = CC.t(ROUTES[route].label) + " — Cymru Compliance";
     buildPracticeSelect(route);

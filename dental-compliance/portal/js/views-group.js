@@ -123,7 +123,7 @@
         }).join("") : '<tr><td colspan="5"><div class="empty">' + esc(t("No activity recorded.")) + "</div></td></tr>";
         el._shown = shown;
       }
-      el.innerHTML = '<div class="page-head"><div><h1>' + esc(t("Audit log")) + "</h1><p class=\"muted\">" + esc(t("A tamper-resistant record of who viewed or changed what, and when. Entries cannot be edited or deleted.")) + '</p></div><div class="actions"><button class="btn btn-secondary" data-act="csv">' + esc(t("Export CSV")) + "</button></div></div>" +
+      el.innerHTML = '<div class="page-head"><div><h1>' + esc(t("Activity log")) + "</h1><p class=\"muted\">" + esc(t("A tamper-resistant record of who viewed or changed what, and when. Entries cannot be edited or deleted.")) + '</p></div><div class="actions"><button class="btn btn-secondary" data-act="csv">' + esc(t("Export CSV")) + "</button></div></div>" +
         '<div class="filters"><input id="au-q" placeholder="' + esc(t("Search…")) + '">' + (S.practices.length > 1 ? '<select id="au-p">' + CC.options(S.practices.map(function (p) { return { value: p.id, label: p.name }; }), "", "All practices") + "</select>" : "") + "</div>" +
         '<div class="table-wrap"><table class="data"><thead><tr><th>' + esc(t("When")) + "</th><th>" + esc(t("Who")) + "</th><th>" + esc(t("Action")) + "</th><th>" + esc(t("Practice")) + "</th><th>" + esc(t("Detail")) + '</th></tr></thead><tbody id="au-body"></tbody></table></div>';
       draw();

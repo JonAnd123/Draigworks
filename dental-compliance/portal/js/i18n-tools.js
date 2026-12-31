@@ -126,3 +126,8 @@
 })();
 
 (function(){ var cy = window.CC_CY || (window.CC_CY = {}); cy["Warm (default)"] = "Cynnes (rhagosodiad)"; cy["Dark"] = cy["Dark"] || "Tywyll"; })();
+(function () {
+  var cy = window.CC_CY = window.CC_CY || {};
+  var add = { "My leave & records": "Fy ngwyliau a fy nghofnodion", "My training": "Fy hyfforddiant", "Activity log": "Cofnod gweithgarwch", "Compliance": "Cydymffurfiaeth", "Daily work": "Gwaith dyddiol", "People": "Pobl", "Me": "Fi", "Admin": "Gweinyddu", "Platform": "Platfform" };
+  Object.keys(add).forEach(function (k) { cy[k] = add[k]; });
+})();

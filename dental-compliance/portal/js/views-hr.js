@@ -405,7 +405,7 @@
   CC.views.myhr = function (el) {
     var me = S.profile;
     return CC.api.hr.staff.mine(me.email, me.practice_id).then(function (rec) {
-      if (!rec) { el.innerHTML = '<div class="page-head"><div><h1>' + esc(t("My HR")) + '</h1></div></div><div class="panel"><div class="empty">' + esc(t("Your HR record has not been set up yet. Ask your manager to add you, using the email address you sign in with.")) + "</div></div>"; return; }
+      if (!rec) { el.innerHTML = '<div class="page-head"><div><h1>' + esc(t("My leave & records")) + '</h1></div></div><div class="panel"><div class="empty">' + esc(t("Your HR record has not been set up yet. Ask your manager to add you, using the email address you sign in with.")) + "</div></div>"; return; }
       var from = HR.today(), to = HR.addDays(from, 56);
       return Promise.all([CC.api.hr.leave.list({ staff_id: rec.id }), CC.api.hr.whosOff(rec.practice_id, from, to), CC.api.hr.photoUrls([rec.photo_path])]).then(function (r) {
         var leaves = r[0], team = r[1], urls = r[2] || {}; cache = { staff: [rec], leaves: leaves, urls: urls };
@@ -414,7 +414,7 @@
         function dl(label, val) { return "<dt>" + esc(t(label)) + "</dt><dd>" + (val === null || val === undefined || val === "" ? "—" : val) + "</dd>"; }
         var others = team.filter(function (x) { return x.staff_id !== rec.id; });
         el.innerHTML =
-          '<div class="page-head"><div><h1>' + esc(t("My HR")) + '</h1><p class="muted">' + esc(practiceName(rec.practice_id) !== "—" ? practiceName(rec.practice_id) : "") + "</p></div>" +
+          '<div class="page-head"><div><h1>' + esc(t("My leave & records")) + '</h1><p class="muted">' + esc(practiceName(rec.practice_id) !== "—" ? practiceName(rec.practice_id) : "") + "</p></div>" +
           '<div class="actions"><button type="button" class="btn btn-primary" data-act="request">+ ' + esc(t("Request leave")) + "</button></div></div>" +
           '<div class="panel"><div class="hr-head">' + HR.avatarHtml(rec, urls, "xl") + '<div><div class="hr-name">' + esc(rec.full_name) + '</div><div class="muted">' + esc(rec.job_title || "") + "</div></div></div></div>" +
           balanceCards(b) +

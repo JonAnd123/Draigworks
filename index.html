@@ -17,18 +17,18 @@
 <meta property="og:url" content="https://draigworks.uk/">
 <meta property="og:title" content="Websites, AI Employees, SaaS &amp; Apps | DraigWorks, Wales">
 <meta property="og:description" content="Fixed-price websites from £450, AI employees that answer phones and process emails, plus SaaS platforms and apps. A digital product studio based in Wales.">
-<meta property="og:image" content="https://draigworks.uk/images/og-image.png">
+<meta property="og:image" content="https://draigworks.uk/images/og-image.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="DraigWorks: Big ideas. Built brilliantly. Websites, AI employees, SaaS platforms and apps.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Websites, AI Employees, SaaS &amp; Apps | DraigWorks, Wales">
 <meta name="twitter:description" content="Fixed-price websites from £450, AI employees that answer phones and process emails, plus SaaS platforms and apps. A digital product studio based in Wales.">
-<meta name="twitter:image" content="https://draigworks.uk/images/og-image.png">
+<meta name="twitter:image" content="https://draigworks.uk/images/og-image.png?v=2">
 <meta name="theme-color" content="#f3ece3">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -1209,6 +1209,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--red)}
   --line:rgba(58,34,22,.16);--line-soft:rgba(58,34,22,.09);--line-field:rgba(58,34,22,.42);--line-cta:rgba(58,34,22,.3);--line-hover:rgba(58,34,22,.55);
   --hair:rgba(58,34,22,.16);--hair-strong:rgba(58,34,22,.28);--glass:rgba(58,34,22,.04);--shadow-lift:0 18px 44px rgba(58,34,22,.13);
 }
+/* Menu: one line each; tighter for the longer Welsh labels on small laptops */
+.nav a{white-space:nowrap}
+@media (min-width:1101px) and (max-width:1240px){:lang(cy) .nav a:not(.btn){padding:0 8px}}
 /* No glows or fades */
 .hero::before,.hero::after,.page-hero::before,.svc::before,.ai::before,.band::before,.band::after{display:none!important}
 .websites{background:var(--bg-2)}
@@ -1272,7 +1275,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--red)}
     <nav class="nav" id="siteNav" aria-label="Main">
       <a href="#services">Services</a>
       <a href="#ai">AI</a>
-      <a href="work/">Work</a>
+      <a href="work/">Case studies</a>
       <a href="#websites">Websites</a>
       <a href="#process">How we work</a>
       <a href="#beliefs">About</a>

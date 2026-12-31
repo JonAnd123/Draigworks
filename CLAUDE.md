@@ -30,7 +30,7 @@ Context for Claude Code, carried over from the "Draigworks" project in claude.ai
 - English/Welsh: the Welsh pages (`cy/index.html`, `cy/work/index.html`) are generated, not hand-edited. Edit the English page and the `CY` / `ATTR` / `META` dictionaries in its script, then run `python _build/build_cy.py` and fix any "no Welsh for" lines it prints. The EN/CY switch links between `/` and `/cy/`, with hreflang tags in each head and in `sitemap.xml`.
 
 ## Work / case studies page
-- Case studies are presented as examples built for customers, on a separate work page linked only from the menu.
+- Case studies are presented as examples built for customers, on a separate page at `/work/`, labelled "Case studies" ("Astudiaethau achos") in the menu.
 - Products shown:
   - **Draig Dental Compliance**: SaaS for HIW (Healthcare Inspectorate Wales) inspections for Welsh dentists, with full HR and group management. Served at https://draigworks.uk/dental-compliance/dw/
   - **Detective game**: murder mystery set in present-day Wales with AI witnesses and suspects.
